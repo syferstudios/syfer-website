@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYFER STUDIOS | AI Creative Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #e8e8e8;
+            --bg-light: #f5f5f5;
+            --bg-lighter: #ffffff;
+            --text: #1a1a1a;
+            --text-muted: #6b6b6b;
+            --border: #d0d0d0;
+            --accent: #333333;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+        
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+        
+        .logo { height: 32px; }
+        
+        .nav-links { display: flex; gap: 45px; }
+        
+        .nav-links a {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--text);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover { color: var(--text); }
+        .nav-links a:hover::after { width: 100%; }
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 150px 50px 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(ellipse at 85% 15%, rgba(255,255,255,0.08) 0%, transparent 40%),
+                radial-gradient(ellipse at 15% 85%, rgba(255,255,255,0.03) 0%, transparent 40%),
+                var(--bg);
+            z-index: -1;
+        }
+        
+        .hero-shapes {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            overflow: hidden;
+            z-index: -1;
+        }
+        
+        .hero-shape {
+            position: absolute;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .hero-shape:nth-child(1) { width: 400px; height: 400px; top: 10%; right: -100px; animation-delay: 0s; }
+        .hero-shape:nth-child(2) { width: 250px; height: 250px; bottom: 20%; left: -50px; animation-delay: -5s; }
+        .hero-shape:nth-child(3) { width: 150px; height: 150px; top: 40%; right: 30%; animation-delay: -10s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+        
+        .hero-tagline {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 10px;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+        
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3.5rem, 9vw, 8rem);
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -4px;
+            margin-bottom: 35px;
+            max-width: 900px;
+        }
+        
+        .hero h1 span { 
+            display: block;
+            background: linear-gradient(135deg, var(--text) 0%, var(--text-muted) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero h1 span:nth-child(2) { font-weight: 300; font-size: 0.85em; letter-spacing: -2px; }
+        
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 420px;
+            line-height: 1.8;
+            margin-bottom: 45px;
+            font-weight: 300;
+        }
+        
+        .hero-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: auto;
+            padding-top: 60px;
+        }
+        
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 45px;
+            background: var(--text);
+            color: var(--bg);
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .hero-cta:hover { transform: translateX(15px); box-shadow: 0 20px 40px rgba(255,255,255,0.1); }
+        
+        .hero-stats { display: flex; gap: 50px; }
+        
+        .hero-stat { text-align: right; }
+        
+        .hero-stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            display: block;
+        }
+        
+        .hero-stat-label {
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+        
+        .section { padding: 120px 50px; }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+        
+        .section-title span {
+            display: block;
+            font-weight: 300;
+            font-size: 0.6em;
+            letter-spacing: 0;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        
+        .section-subtitle {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            color: var(--text-muted);
+        }
+        
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        .work-card {
+            position: relative;
+            aspect-ratio: 9/16;
+            background: var(--bg-light);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .work-card:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: 1/1; }
+        
+        .work-card img, .work-card video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .work-card:hover img, .work-card:hover video { transform: scale(1.05); }
+        
+        .work-card-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 40px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        
+        .work-card-info h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        
+        .work-card-info p { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 1px; }
+        
+        .work-card-arrow {
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .work-card:hover .work-card-arrow { background: var(--text); color: var(--bg); border-color: var(--text); }
+        
+        .about-section { padding: 150px 50px; background: var(--bg-light); }
+        
+        .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 100px; align-items: center; }
+        
+        .about-text h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 35px;
+            letter-spacing: -2px;
+        }
+        
+        .about-text h2 span { color: var(--text-muted); font-weight: 300; }
+        
+        .about-text p { font-size: 1rem; color: var(--text-muted); line-height: 1.9; margin-bottom: 20px; font-weight: 300; }
+        
+        .about-quote {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--text);
+            padding: 30px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-top: 30px;
+        }
+        
+        .about-images { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        
+        .about-img { aspect-ratio: 1; background: var(--bg); border-radius: 15px; overflow: hidden; }
+        .about-img img { width: 100%; height: 100%; object-fit: cover; }
+        .about-img:first-child { grid-column: span 2; aspect-ratio: 2/1; }
+        
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 50px; }
+        
+        .stat-box { background: var(--bg); padding: 35px; border-radius: 15px; transition: all 0.4s; border: 1px solid transparent; }
+        .stat-box:hover { transform: translateY(-8px); border-color: var(--border); }
+        
+        .stat-number { font-family: 'Space Grotesk', sans-serif; font-size: 2.5rem; font-weight: 700; display: block; margin-bottom: 5px; }
+        
+        .stat-label { font-family: 'Space Grotesk', sans-serif; font-size: 0.6rem; letter-spacing: 3px; color: var(--text-muted); }
+        
+        .clients-section { padding: 120px 50px; text-align: center; }
+        .clients-section .section-header { flex-direction: column; align-items: center; margin-bottom: 60px; }
+        
+        .clients-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 60px 80px; max-width: 900px; margin: 0 auto; }
+        
+        .client-logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 600; letter-spacing: 2px; color: var(--text-muted); transition: color 0.3s; cursor: pointer; }
+        .client-logo:hover { color: var(--text); }
+        
+        .tools-section { padding: 80px 0; background: var(--bg-light); overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        
+        .tools-marquee { display: flex; animation: marquee 30s linear infinite; }
+        .tools-marquee:hover { animation-play-state: paused; }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        
+        .tool-item { flex-shrink: 0; padding: 25px 70px; font-family: 'Space Grotesk', sans-serif; font-size: 0.7rem; letter-spacing: 5px; color: var(--text-muted); white-space: nowrap; border-right: 1px solid var(--border); transition: color 0.3s; }
+        .tool-item:hover { color: var(--text); }
+        
+        .services-section { padding: 150px 50px; }
+        
+        .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; margin-top: 60px; }
+        
+        .service-card { background: var(--bg-light); padding: 40px 30px; border-radius: 20px; transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); position: relative; overflow: hidden; }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: var(--text);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s;
+        }
+        
+        .service-card:hover { transform: translateY(-15px); box-shadow: 0 30px 60px rgba(0,0,0,0.3); background: var(--bg-lighter); }
+        .service-card:hover::before { transform: scaleX(1); }
+        
+        .service-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 15px; font-weight: 500; }
+        .service-card p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.7; font-weight: 300; }
+        
+        .service-card .service-num { font-family: 'Space Grotesk', sans-serif; font-size: 4rem; font-weight: 700; position: absolute; top: 10px; right: 20px; opacity: 0.05; }
+        
+        .process-section { padding: 150px 50px; background: var(--bg-light); }
+        
+        .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 30px; margin-top: 80px; }
+        
+        .process-step { text-align: center; position: relative; padding: 40px 20px; }
+        .process-step::after { content: '→'; position: absolute; right: -25px; top: 50%; transform: translateY(-50%); font-size: 1.5rem; color: var(--border); }
+        .process-step:last-child::after { display: none; }
+        
+        .step-number { width: 60px; height: 60px; border-radius: 50%; background: var(--bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; margin: 0 auto 30px; font-family: 'Space Grotesk', sans-serif; font-size: 1rem; font-weight: 600; transition: all 0.3s; }
+        .process-step:hover .step-number { background: var(--text); color: var(--bg); border-color: var(--text); }
+        
+        .process-step h4 { font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 12px; font-weight: 500; }
+        .process-step p { font-size: 0.75rem; color: var(--text-muted); line-height: 1.7; font-weight: 300; }
+        
+        .signature-section { padding: 150px 50px; text-align: center; background: var(--bg); }
+        .signature-text { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; line-height: 1.6; max-width: 700px; margin: 0 auto 40px; }
+        .signature-text strong { font-weight: 600; }
+        .signature-name { font-family: 'Space Grotesk', sans-serif; font-size: 0.7rem; letter-spacing: 3px; color: var(--text-muted); }
+        
+        .cta-section { padding: 150px 50px; background: var(--bg-light); text-align: center; position: relative; overflow: hidden; }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+            animation: ctaGlow 8s ease-in-out infinite;
+        }
+        
+        @keyframes ctaGlow { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; } 50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; } }
+        
+        .cta-content { position: relative; z-index: 10; }
+        
+        .cta-section h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(3rem, 7vw, 5rem); font-weight: 700; margin-bottom: 25px; letter-spacing: -3px; }
+        .cta-section p { font-size: 1rem; color: var(--text-muted); margin-bottom: 45px; font-weight: 300; }
+        
+        .cta-btn { padding: 22px 60px; background: var(--text); color: var(--bg); border: none; font-family: 'Space Grotesk', sans-serif; font-size: 0.7rem; letter-spacing: 4px; cursor: pointer; transition: all 0.4s; text-decoration: none; display: inline-block; }
+        .cta-btn:hover { transform: scale(1.05); box-shadow: 0 20px 50px rgba(255,255,255,0.15); }
+        
+        footer { padding: 80px 50px 40px; background: var(--bg); border-top: 1px solid var(--border); }
+        
+        .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 60px; }
+        .footer-brand { flex: 1; }
+        .footer-brand .logo { height: 40px; margin-bottom: 20px; display: block; }
+        .footer-brand p { font-size: 0.85rem; color: var(--text-muted); max-width: 300px; line-height: 1.7; font-weight: 300; }
+        
+        .footer-nav { display: flex; gap: 80px; }
+        .footer-col h4 { font-family: 'Space Grotesk', sans-serif; font-size: 0.65rem; letter-spacing: 3px; color: var(--text-muted); margin-bottom: 20px; text-transform: uppercase; }
+        .footer-col a { display: block; color: var(--text); text-decoration: none; font-size: 0.9rem; margin-bottom: 12px; transition: color 0.3s; font-weight: 300; }
+        .footer-col a:hover { color: var(--text-muted); }
+        
+        .footer-social { display: flex; gap: 20px; }
+        .footer-social a { width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); text-decoration: none; transition: all 0.3s; font-size: 0.7rem; letter-spacing: 1px; }
+        .footer-social a:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+        
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 30px; border-top: 1px solid var(--border); }
+        .footer-bottom p { font-family: 'Space Grotesk', sans-serif; font-size: 0.65rem; letter-spacing: 2px; color: var(--text-muted); }
+        .footer-bottom-links { display: flex; gap: 30px; }
+        .footer-bottom-links a { font-family: 'Space Grotesk', sans-serif; font-size: 0.65rem; letter-spacing: 2px; color: var(--text-muted); text-decoration: none; transition: color 0.3s; }
+        .footer-bottom-links a:hover { color: var(--text); }
+        
+        @media (max-width: 1200px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-grid { grid-template-columns: repeat(3, 1fr); }
+            .process-step::after { display: none; }
+        }
+        
+        @media (max-width: 1024px) {
+            .about-grid { grid-template-columns: 1fr; gap: 50px; }
+            .hero-stats { display: none; }
+        }
+        
+        @media (max-width: 768px) {
+            .header { padding: 20px 30px; }
+            .nav-links { display: none; }
+            .hero, .section, .about-section, .services-section, .process-section, .cta-section, footer, .clients-section, .signature-section { padding: 60px 30px; }
+            .section-title { font-size: 2.5rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .process-grid { grid-template-columns: 1fr; }
+            .work-grid { grid-template-columns: 1fr; }
+            .work-card:first-child { grid-column: span 1; }
+            .footer-top { flex-direction: column; gap: 40px; }
+            .footer-nav { flex-wrap: wrap; gap: 40px; }
+            .footer-bottom { flex-direction: column; gap: 20px; }
+            .clients-grid { gap: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="main-content">
+        <header class="header">
+            <img src="assets/syfer-logo.jpg" alt="SYFER" class="logo">
+            <nav class="nav-links">
+                <a href="#work">WORK</a>
+                <a href="#about">ABOUT</a>
+                <a href="#services">SERVICES</a>
+                <a href="#clients">CLIENTS</a>
+                <a href="#contact">CONTACT</a>
+            </nav>
+        </header>
+        
+        <section class="hero" id="home">
+            <div class="hero-bg"></div>
+            <div class="hero-shapes">
+                <div class="hero-shape"></div>
+                <div class="hero-shape"></div>
+                <div class="hero-shape"></div>
+            </div>
+            <p class="hero-tagline">AI-POWERED CREATIVE STUDIO</p>
+            <h1>
+                <span>WE CRAFT</span>
+                <span>visions into</span>
+                <span>REALITY</span>
+            </h1>
+            <p class="hero-description">
+                Next-generation creative agency blending cutting-edge AI technology 
+                with cinematic expertise. We transform brand visions into 
+                visually stunning realities.
+            </p>
+            <div class="hero-bottom">
+                <a href="#contact" class="hero-cta">LET'S TALK →</a>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">50+</span>
+                        <span class="hero-stat-label">Projects</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">10+</span>
+                        <span class="hero-stat-label">Clients</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number">100%</span>
+                        <span class="hero-stat-label">Dedication</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section" id="work">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span>SELECTED</span>
+                    WORK
+                </h2>
+                <p class="section-subtitle">RECENT PROJECTS</p>
+            </div>
+            <div class="work-grid">
+                <div class="work-card">
+                    <img src="assets/work1.jpg" alt="Project" onerror="this.style.display='none'">
+                    <div class="work-card-overlay">
+                        <div class="work-card-info">
+                            <h3>ODD NOT EVEN</h3>
+                            <p>Brand Film • 2025</p>
+                        </div>
+                        <div class="work-card-arrow">→</div>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <img src="assets/work2.jpg" alt="Project" onerror="this.style.display='none'">
+                    <div class="work-card-overlay">
+                        <div class="work-card-info">
+                            <h3>DEADBEAR</h3>
+                            <p>AI Content • 2025</p>
+                        </div>
+                        <div class="work-card-arrow">→</div>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <img src="assets/work3.jpg" alt="Project" onerror="this.style.display='none'">
+                    <div class="work-card-overlay">
+                        <div class="work-card-info">
+                            <h3>BLUORNG</h3>
+                            <p>Spec Ad • 2025</p>
+                        </div>
+                        <div class="work-card-arrow">→</div>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <img src="assets/work4.jpg" alt="Project" onerror="this.style.display='none'">
+                    <div class="work-card-overlay">
+                        <div class="work-card-info">
+                            <h3>SNITCH</h3>
+                            <p>Social Content • 2025</p>
+                        </div>
+                        <div class="work-card-arrow">→</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="about-section" id="about">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2>CREATIVITY <span>meets</span> INTELLIGENCE</h2>
+                    <p>
+                        Syfer Studios sits at the intersection of technology and artistry. 
+                        We leverage advanced AI to create content that resonates, engages, and transforms brands.
+                    </p>
+                    <p>
+                        Our team combines technical mastery with artistic vision, 
+                        delivering work that pushes boundaries and sets new 
+                        standards in digital storytelling.
+                    </p>
+                    <div class="about-quote">
+                        "We don't just create content — we craft experiences that leave lasting impressions."
+                    </div>
+                </div>
+                <div class="about-images">
+                    <div class="about-img"><img src="assets/about1.jpg" alt="About" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="about-img"><img src="about2.jpg" alt="About" onerror="this.parentElement.style.display='none'"></div>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-box"><span class="stat-number">50+</span><span class="stat-label">PROJECTS COMPLETED</span></div>
+                <div class="stat-box"><span class="stat-number">10+</span><span class="stat-label">HAPPY CLIENTS</span></div>
+                <div class="stat-box"><span class="stat-number">100%</span><span class="stat-label">DEDICATION</span></div>
+                <div class="stat-box"><span class="stat-number">24/7</span><span class="stat-label">AVAILABILITY</span></div>
+            </div>
+        </section>
+        
+        <section class="tools-section">
+            <div class="tools-marquee">
+                <span class="tool-item">NANO BANANA</span>
+                <span class="tool-item">MIDJOURNEY</span>
+                <span class="tool-item">RUNWAY</span>
+                <span class="tool-item">LUMA</span>
+                <span class="tool-item">CINEMA 4D</span>
+                <span class="tool-item">AFTER EFFECTS</span>
+                <span class="tool-item">NANO BANANA</span>
+                <span class="tool-item">MIDJOURNEY</span>
+                <span class="tool-item">RUNWAY</span>
+            </div>
+        </section>
+        
+        <section class="clients-section" id="clients">
+            <div class="section-header">
+                <h2 class="section-title"><span>TRUSTED BY</span>CLIENTS</h2>
+            </div>
+            <div class="clients-grid">
+                <span class="client-logo">ODD NOT EVEN</span>
+                <span class="client-logo">DEADBEAR</span>
+                <span class="client-logo">BLUORNG</span>
+                <span class="client-logo">SNITCH</span>
+            </div>
+        </section>
+        
+        <section class="services-section" id="services">
+            <div class="section-header">
+                <h2 class="section-title"><span>WHAT WE</span>DO</h2>
+                <p class="section-subtitle">OUR SERVICES</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card"><span class="service-num">01</span><h3>BRAND FILMS</h3><p>Cinematic storytelling that connects brands with their audience.</p></div>
+                <div class="service-card"><span class="service-num">02</span><h3>AI CONTENT</h3><p>Next-generation content using cutting-edge AI technology.</p></div>
+                <div class="service-card"><span class="service-num">03</span><h3>SPEC ADS</h3><p>High-impact spec advertisements that win client partnerships.</p></div>
+                <div class="service-card"><span class="service-num">04</span><h3>PRODUCT VISUALIZATION</h3><p>Transform products into captivating visual stories.</p></div>
+                <div class="service-card"><span class="service-num">05</span><h3>SOCIAL CONTENT</h3><p>Scroll-stopping social media content optimized for engagement.</p></div>
+                <div class="service-card"><span class="service-num">06</span><h3>CREATIVE DIRECTION</h3><p>End-to-end creative guidance from concept to delivery.</p></div>
+                <div class="service-card"><span class="service-num">07</span><h3>DIGITAL STRATEGY</h3><p>Digital presence optimization and content strategy.</p></div>
+                <div class="service-card"><span class="service-num">08</span><h3>ANALYTICS</h3><p>Performance tracking and insights to optimize strategy.</p></div>
+            </div>
+        </section>
+        
+        <section class="process-section" id="process">
+            <div class="section-header">
+                <h2 class="section-title"><span>OUR</span>PROCESS</h2>
+                <p class="section-subtitle">HOW WE WORK</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-step"><span class="step-number">01</span><h4>DISCOVER</h4><p>We understand your vision deeply.</p></div>
+                <div class="process-step"><span class="step-number">02</span><h4>CONCEPT</h4><p>Brainstorming unique ideas.</p></div>
+                <div class="process-step"><span class="step-number">03</span><h4>CREATE</h4><p>Using AI to bring ideas to life.</p></div>
+                <div class="process-step"><span class="step-number">04</span><h4>REFINE</h4><p>Polishing every detail.</p></div>
+                <div class="process-step"><span class="step-number">05</span><h4>DELIVER</h4><p>Final delivery on time.</p></div>
+            </div>
+        </section>
+        
+        <section class="signature-section">
+            <p class="signature-text">
+                <strong>"We don't just create content — we craft experiences that leave lasting impressions."</strong>
+            </p>
+            <p class="signature-name">— SYFER STUDIOS</p>
+        </section>
+        
+        <section class="cta-section" id="contact">
+            <div class="cta-content">
+                <h2>LET'S CREATE</h2>
+                <p>Ready to bring your vision to life?</p>
+                <a href="mailto:hello@syferstudios.com" class="cta-btn">GET IN TOUCH</a>
+            </div>
+        </section>
+        
+        <footer>
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <img src="assets/syfer-logo.jpg" alt="SYFER" class="logo">
+                    <p>Next-generation creative agency blending cutting-edge AI technology with cinematic expertise.</p>
+                </div>
+                <div class="footer-nav">
+                    <div class="footer-col">
+                        <h4>Navigate</h4>
+                        <a href="#work">Work</a>
+                        <a href="#about">About</a>
+                        <a href="#services">Services</a>
+                        <a href="#clients">Clients</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Services</h4>
+                        <a href="#services">Brand Films</a>
+                        <a href="#services">AI Content</a>
+                        <a href="#services">Spec Ads</a>
+                        <a href="#services">Social Content</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Connect</h4>
+                        <a href="https://instagram.com" target="_blank">Instagram</a>
+                        <a href="https://twitter.com" target="_blank">Twitter</a>
+                        <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+                        <a href="https://youtube.com" target="_blank">YouTube</a>
+                    </div>
+                </div>
+                <div class="footer-social">
+                    <a href="https://instagram.com" target="_blank">IG</a>
+                    <a href="https://twitter.com" target="_blank">X</a>
+                    <a href="https://linkedin.com" target="_blank">IN</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 SYFER STUDIOS. ALL RIGHTS RESERVED.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">PRIVACY POLICY</a>
+                    <a href="#">TERMS</a>
+                </div>
+                <p>WORLDWIDE</p>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>
